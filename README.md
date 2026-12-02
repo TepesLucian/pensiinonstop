@@ -1,5 +1,7 @@
 # PensiiNonStop for Home Assistant
 
+**English** | [Română](README.ro.md)
+
 Track your Romanian **Pillar II private pension** (*Pensia privată obligatorie*, administered
 by Carpathia Pensii) in Home Assistant, using the same account you use on
 [pensiinonstop.ro](https://www.pensiinonstop.ro/).
