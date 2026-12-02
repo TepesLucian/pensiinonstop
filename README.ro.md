@@ -21,6 +21,10 @@ direct în Home Assistant, folosind același cont ca pe
 > preluate din portal doar cu titlu informativ; verifică întotdeauna site-ul oficial înainte
 > de a lua decizii financiare.
 
+> 🤖 **Construit cu AI.** Acest proiect a fost scris cu [Claude](https://claude.ai) (Anthropic),
+> sub îndrumare umană, și testat pe un cont real. Dacă preferi să nu folosești software
+> realizat cu ajutorul AI, această integrare nu este pentru tine.
+
 ---
 
 ## Instalare

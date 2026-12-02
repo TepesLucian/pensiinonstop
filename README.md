@@ -20,6 +20,10 @@ by Carpathia Pensii) in Home Assistant, using the same account you use on
 > read from the portal for information only; always check the official site before making
 > financial decisions.
 
+> 🤖 **Built with AI.** This project was written with [Claude](https://claude.ai) (Anthropic),
+> under human direction, and tested against a real account. If you'd rather not use
+> AI-assisted software, this integration isn't for you.
+
 ---
 
 ## Installation
