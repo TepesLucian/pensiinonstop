@@ -2,6 +2,9 @@
 
 **English** | [Română](README.ro.md)
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
+
 Track your Romanian **Pillar II private pension** (*Pensia privată obligatorie*, administered
 by Carpathia Pensii) in Home Assistant, using the same account you use on
 [pensiinonstop.ro](https://www.pensiinonstop.ro/).
@@ -20,8 +23,17 @@ by Carpathia Pensii) in Home Assistant, using the same account you use on
 
 ### HACS (recommended)
 
-1. HACS → ⋮ → **Custom repositories** → add this repository's URL, type **Integration**.
-2. Search for **PensiiNonStop**, install, and **restart Home Assistant**.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=TepesLucian&repository=pensiinonstop&category=integration)
+
+Click the button above, then **Download** and **restart Home Assistant**.
+
+<details>
+<summary>Without the button</summary>
+
+1. HACS → ⋮ → **Custom repositories** → add `https://github.com/TepesLucian/pensiinonstop`, type **Integration**.
+2. Search for **PensiiNonStop**, download it, and restart Home Assistant.
+
+</details>
 
 ### Manual
 
@@ -32,8 +44,10 @@ Developed and tested on Home Assistant **2026.2**.
 
 ## Configuration
 
-1. **Settings → Devices & services → Add integration → PensiiNonStop**
-2. Enter your pensiinonstop.ro **username** and **password**.
+[![Open your Home Assistant instance and start setting up PensiiNonStop.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pensiinonstop)
+
+Click the button above (or go to **Settings → Devices & services → Add integration →
+PensiiNonStop**) and enter your pensiinonstop.ro **username** and **password**.
 
 If the password changes later, Home Assistant shows a **Re-authenticate** notification.
 Enter the new password there; nothing else needs to be set up again.
@@ -132,7 +146,7 @@ investment gain.
 | *Invalid username or password* | Check that you can log in at pensiinonstop.ro with the same credentials. |
 | *The portal requires an action in the browser* | Log in once at pensiinonstop.ro, accept or complete what it asks (new terms, password change…), then retry. |
 | Sensors unavailable | The portal may be down. The integration retries every hour and logs `Error fetching pensiinonstop data: …`, then `Fetching pensiinonstop data recovered` once it works again. |
-| `Could not read … from /DetailPilon2; the portal layout may have changed` | The website changed. Please open an issue and attach diagnostics. |
+| `Could not read … from /DetailPilon2; the portal layout may have changed` | The website changed. Please [open an issue](https://github.com/TepesLucian/pensiinonstop/issues) and attach diagnostics. |
 | No VUAN graph / no change % attributes | A warning in the log explains why. These features only appear when the public VUAN series matches your fund's VUAN. |
 
 ### Debug logs

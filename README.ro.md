@@ -2,6 +2,9 @@
 
 [English](README.md) | **Română**
 
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
+
 Urmărește **pensia privată obligatorie (Pilonul II)**, administrată de Carpathia Pensii,
 direct în Home Assistant, folosind același cont ca pe
 [pensiinonstop.ro](https://www.pensiinonstop.ro/).
@@ -21,8 +24,17 @@ direct în Home Assistant, folosind același cont ca pe
 
 ### HACS (recomandat)
 
-1. HACS → ⋮ → **Custom repositories** → adaugă URL-ul acestui repository, tip **Integration**.
-2. Caută **PensiiNonStop**, instalează și **repornește Home Assistant**.
+[![Deschide Home Assistant și acest repository în HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=TepesLucian&repository=pensiinonstop&category=integration)
+
+Apasă butonul de mai sus, apoi **Download** și **repornește Home Assistant**.
+
+<details>
+<summary>Fără buton</summary>
+
+1. HACS → ⋮ → **Custom repositories** → adaugă `https://github.com/TepesLucian/pensiinonstop`, tip **Integration**.
+2. Caută **PensiiNonStop**, descarc-o și repornește Home Assistant.
+
+</details>
 
 ### Manual
 
@@ -33,8 +45,10 @@ Dezvoltată și testată pe Home Assistant **2026.2**.
 
 ## Configurare
 
-1. **Setări → Dispozitive și servicii → Adaugă integrare → PensiiNonStop**
-2. Introdu **utilizatorul** și **parola** de pe pensiinonstop.ro.
+[![Deschide Home Assistant și începe configurarea PensiiNonStop.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pensiinonstop)
+
+Apasă butonul de mai sus (sau mergi la **Setări → Dispozitive și servicii → Adaugă
+integrare → PensiiNonStop**) și introdu **utilizatorul** și **parola** de pe pensiinonstop.ro.
 
 Dacă îți schimbi parola, Home Assistant afișează o notificare de **reautentificare**. Introdu
 acolo parola nouă; nu trebuie să mai configurezi nimic altceva.
@@ -133,7 +147,7 @@ investiții.
 | *Utilizator sau parolă greșită* | Verifică dacă te poți autentifica pe pensiinonstop.ro cu aceleași date. |
 | *Portalul cere o acțiune în browser* | Autentifică-te o dată pe pensiinonstop.ro, acceptă sau finalizează ce ți se cere (termeni noi, schimbarea parolei…), apoi încearcă din nou. |
 | Senzori indisponibili | Portalul poate fi indisponibil. Integrarea reîncearcă din oră în oră și scrie în log `Error fetching pensiinonstop data: …`, apoi `Fetching pensiinonstop data recovered` când funcționează din nou. |
-| `Could not read … from /DetailPilon2; the portal layout may have changed` | Site-ul s-a schimbat. Deschide un issue și atașează fișierul de diagnosticare. |
+| `Could not read … from /DetailPilon2; the portal layout may have changed` | Site-ul s-a schimbat. [Deschide un issue](https://github.com/TepesLucian/pensiinonstop/issues) și atașează fișierul de diagnosticare. |
 | Lipsește graficul VUAN / atributele de variație % | Un avertisment în log explică motivul. Aceste funcții apar doar când seria publică VUAN corespunde VUAN-ului fondului tău. |
 
 ### Loguri de debug
