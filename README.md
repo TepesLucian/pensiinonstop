@@ -2,6 +2,7 @@
 
 **English** | [Română](README.ro.md)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
 
@@ -15,7 +16,9 @@ by Carpathia Pensii) in Home Assistant, using the same account you use on
 - 🧾 Contributions: total gross, fees, gain and return %, plus the last contribution
 - 🔒 Read-only. It never changes anything on your account.
 
-> Unofficial integration, not affiliated with Carpathia Pensii or VIG.
+> Unofficial integration, not affiliated with Carpathia Pensii or VIG. The values shown are
+> read from the portal for information only; always check the official site before making
+> financial decisions.
 
 ---
 
@@ -200,3 +203,9 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 `tools/verify.py` prints every value the sensors would show and runs consistency checks:
 contribution units add up to units held, gross − fee = net, units × VUAN = account value.
 Raw responses are saved to `tools/out/` (git-ignored, contains personal data).
+
+## License
+
+[MIT](LICENSE). You are free to use, modify and redistribute this code. It is provided
+**"as is", without warranty of any kind**; the authors are not liable for any damage or
+loss arising from its use.

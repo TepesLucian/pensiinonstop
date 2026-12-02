@@ -2,6 +2,7 @@
 
 [English](README.md) | **Română**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
 
@@ -16,7 +17,9 @@ direct în Home Assistant, folosind același cont ca pe
 - 🧾 Contribuții: total brut, comisioane, câștig și randament %, plus ultima contribuție
 - 🔒 Doar citire. Integrarea nu modifică nimic în contul tău.
 
-> Integrare neoficială, fără legătură cu Carpathia Pensii sau VIG.
+> Integrare neoficială, fără legătură cu Carpathia Pensii sau VIG. Valorile afișate sunt
+> preluate din portal doar cu titlu informativ; verifică întotdeauna site-ul oficial înainte
+> de a lua decizii financiare.
 
 ---
 
@@ -203,3 +206,9 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 consistență: unitățile din contribuții însumează unitățile deținute, brut − comision = net,
 unități × VUAN = valoarea contului. Răspunsurile brute se salvează în `tools/out/` (ignorat
 de git; conține date personale).
+
+## Licență
+
+[MIT](LICENSE). Poți folosi, modifica și redistribui liber acest cod. Este oferit **„ca
+atare", fără nicio garanție**; autorii nu răspund pentru niciun prejudiciu sau pierdere
+rezultată din folosirea lui.
