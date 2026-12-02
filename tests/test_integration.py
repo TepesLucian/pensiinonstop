@@ -290,3 +290,24 @@ async def test_password_never_logged(
     assert "Update OK" in caplog.text
     assert fp.PASSWORD not in caplog.text
     assert fp.TOKEN not in caplog.text
+
+
+async def test_retry_sooner_after_failure(hass: HomeAssistant, portal: fp.FakePortal) -> None:
+    from custom_components.pensiinonstop.const import DEFAULT_SCAN_INTERVAL, RETRY_INTERVAL
+
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    assert coordinator.update_interval == DEFAULT_SCAN_INTERVAL
+
+    portal.down = True
+    await coordinator.async_refresh()
+    assert not coordinator.last_update_success
+    assert coordinator.update_interval == RETRY_INTERVAL
+
+    portal.down = False
+    await coordinator.async_refresh()
+    assert coordinator.last_update_success
+    assert coordinator.update_interval == DEFAULT_SCAN_INTERVAL

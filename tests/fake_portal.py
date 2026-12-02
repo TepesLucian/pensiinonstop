@@ -75,6 +75,7 @@ class FakePortal:
 
     def __init__(self) -> None:
         self.logins = 0
+        self.down = False
         self.page_sizes: list[int] = []
         self.app = web.Application()
         self.app.router.add_get("/", self.home)
@@ -117,6 +118,8 @@ class FakePortal:
         return resp
 
     async def detail(self, request: web.Request) -> web.Response:
+        if self.down:
+            raise web.HTTPServiceUnavailable
         if not self._authed(request):
             self._bounce(request)
         return web.Response(text=DETAIL_PAGE, content_type="text/html")

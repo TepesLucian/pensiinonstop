@@ -32,7 +32,7 @@ from .api import (
     PensiiNonStopError,
     Series,
 )
-from .const import CURRENCY, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .const import CURRENCY, DEFAULT_SCAN_INTERVAL, DOMAIN, RETRY_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -155,6 +155,21 @@ class PensiiNonStopCoordinator(DataUpdateCoordinator[PensionData]):
         return f"{DOMAIN}:{self.config_entry.entry_id.lower()}_{key}"
 
     async def _async_update_data(self) -> PensionData:
+        try:
+            data = await self._async_fetch()
+        except UpdateFailed:
+            # Transient failure: retry in an hour instead of waiting a full day.
+            # (Auth failures are not retried; they start a reauth flow instead.)
+            if self.update_interval != RETRY_INTERVAL:
+                _LOGGER.info(
+                    "PensiiNonStop refresh failed; retrying in %s", RETRY_INTERVAL
+                )
+            self.update_interval = RETRY_INTERVAL
+            raise
+        self.update_interval = DEFAULT_SCAN_INTERVAL
+        return data
+
+    async def _async_fetch(self) -> PensionData:
         try:
             summary = await self.client.async_get_summary()
             history = await self.client.async_get_account_history()

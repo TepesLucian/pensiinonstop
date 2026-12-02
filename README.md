@@ -53,7 +53,11 @@ Everything is grouped under one device, **Pensie Pilon II**:
 | Last contribution | `RON` | Gross. Attributes: `date`, `net`, `fee`, `vuan`, `units` |
 | Last contribution date | date | |
 
-Data refreshes every **6 hours**. The fund's VUAN is published once per working day.
+Data refreshes **once a day**; the fund's VUAN is published once per working day anyway.
+If a refresh fails (portal down, network problem), it is retried after an hour until it
+succeeds. To refresh at a specific time instead, turn off *Enable polling for updates* in
+the integration's **System options** and call `homeassistant.update_entity` on any of its
+sensors from an automation (all sensors and statistics update together).
 
 ## Graphs 📈
 
@@ -125,7 +129,7 @@ investment gain.
 |---|---|
 | *Invalid username or password* | Check that you can log in at pensiinonstop.ro with the same credentials. |
 | *The portal requires an action in the browser* | Log in once at pensiinonstop.ro, accept or complete what it asks (new terms, password change…), then retry. |
-| Sensors unavailable | The portal may be down. The integration retries automatically and logs `Error fetching pensiinonstop data: …`, then `Fetching pensiinonstop data recovered` once it works again. |
+| Sensors unavailable | The portal may be down. The integration retries every hour and logs `Error fetching pensiinonstop data: …`, then `Fetching pensiinonstop data recovered` once it works again. |
 | `Could not read … from /DetailPilon2; the portal layout may have changed` | The website changed. Please open an issue and attach diagnostics. |
 | No VUAN graph / no change % attributes | A warning in the log explains why. These features only appear when the public VUAN series matches your fund's VUAN. |
 
