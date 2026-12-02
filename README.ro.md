@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon.png" alt="" width="96" align="right">
+
 # PensiiNonStop pentru Home Assistant
 
 [English](README.md) | **Română**
@@ -203,7 +205,7 @@ eventualele corecții din portal.
 ## Dezvoltare
 
 ```bash
-uv venv -p 3.13 .venv
+uv venv -p 3.14 .venv
 uv pip install --python .venv homeassistant pytest-homeassistant-custom-component
 .venv/bin/python -m pytest            # rulează pe un portal fals local, fără rețea
 
@@ -218,6 +220,7 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 |---|---|---|
 | **Validate** | la fiecare push, PR și săptămânal | Validare HACS și hassfest, lint și testele pe cea mai nouă versiune Home Assistant suportată de framework-ul de teste |
 | **Daily checks** | zilnic | `tools/canary.py` verifică dacă pensiinonstop.ro s-a schimbat (formularul și apelul de autentificare, existența endpoint-urilor private, datele publice VUAN se citesc corect și sunt recente); verifică și că **cea mai nouă** versiune Home Assistant încarcă integrarea |
+| **Release** | la push-ul unui tag `v*` | verifică dacă tag-ul corespunde cu `version` din `manifest.json` și publică release-ul GitHub pe care HACS îl oferă ca actualizare |
 
 Verificarea portalului folosește doar pagini publice și **nu se autentifică niciodată**, deci
 nu are nevoie de date de autentificare. GitHub îți trimite un e-mail când o rulare programată
@@ -228,6 +231,11 @@ zile fără commit-uri; le poți reactiva din tab-ul *Actions*.
 consistență: unitățile din contribuții însumează unitățile deținute, brut − comision = net,
 unități × VUAN = valoarea contului. Răspunsurile brute se salvează în `tools/out/` (ignorat
 de git; conține date personale).
+
+### Publicarea unei versiuni
+
+Crește `version` în `custom_components/pensiinonstop/manifest.json`, fă commit, apoi
+`git tag v0.2.0 && git push origin v0.2.0`. Workflow-ul *Release* publică release-ul.
 
 ## Licență
 

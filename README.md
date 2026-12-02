@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon.png" alt="" width="96" align="right">
+
 # PensiiNonStop for Home Assistant
 
 **English** | [Română](README.ro.md)
@@ -200,7 +202,7 @@ are picked up.
 ## Development
 
 ```bash
-uv venv -p 3.13 .venv
+uv venv -p 3.14 .venv
 uv pip install --python .venv homeassistant pytest-homeassistant-custom-component
 .venv/bin/python -m pytest            # runs against a local fake portal, no network
 
@@ -215,6 +217,7 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 |---|---|---|
 | **Validate** | every push, PR, and weekly | HACS and hassfest validation, lint, and the test suite on the newest Home Assistant the test framework supports |
 | **Daily checks** | every day | `tools/canary.py` checks that pensiinonstop.ro hasn't changed (login form and call, private endpoints still exist, public VUAN data parses and is recent); also checks that the **newest** Home Assistant release still loads the integration |
+| **Release** | when a `v*` tag is pushed | checks the tag matches `version` in `manifest.json` and publishes the GitHub release that HACS offers as an update |
 
 The canary uses only public pages and **never logs in**, so it needs no credentials. GitHub
 emails you when a scheduled run fails. In public repositories GitHub pauses scheduled
@@ -224,6 +227,11 @@ happens.
 `tools/verify.py` prints every value the sensors would show and runs consistency checks:
 contribution units add up to units held, gross − fee = net, units × VUAN = account value.
 Raw responses are saved to `tools/out/` (git-ignored, contains personal data).
+
+### Releasing
+
+Bump `version` in `custom_components/pensiinonstop/manifest.json`, commit, then
+`git tag v0.2.0 && git push origin v0.2.0`. The *Release* workflow publishes the release.
 
 ## License
 
