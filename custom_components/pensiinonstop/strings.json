@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PensiiNonStop",
-        "description": "Log in with your www.pensiinonstop.ro account.",
+        "description": "Log in with your PensiiNonStop account (the same username and password you use on the website).",
         "data": {
           "username": "Username",
           "password": "Password"

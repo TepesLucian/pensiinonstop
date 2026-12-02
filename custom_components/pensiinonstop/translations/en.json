@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PensiiNonStop",
-        "description": "Log in with your www.pensiinonstop.ro account.",
+        "description": "Log in with your PensiiNonStop account (the same username and password you use on the website).",
         "data": {
           "username": "Username",
           "password": "Password"
@@ -65,7 +65,7 @@
   "issues": {
     "portal_changed": {
       "title": "PensiiNonStop can no longer read the portal",
-      "description": "The integration has failed several times in a row to understand the data returned by pensiinonstop.ro, which usually means the website changed.\n\nLast error: `{error}`\n\nThe sensors keep their last values but are not being updated. Please check whether a newer version of the integration is available, or report the problem at {url} and attach the diagnostics file. This notice disappears automatically once the portal can be read again.\n\nUntil then, check your account directly on the official site."
+      "description": "The integration has failed several times in a row to understand the data returned by pensiinonstop.ro, which usually means the website changed.\n\nLast error: `{error}`\n\nThe sensors are unavailable until then. Please check whether a newer version of the integration is available, or report the problem at {url} and attach the diagnostics file. This notice disappears automatically once the portal can be read again.\n\nUntil then, check your account directly on the official site."
     }
   }
 }

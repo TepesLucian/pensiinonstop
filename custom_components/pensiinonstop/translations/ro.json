@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "PensiiNonStop",
-        "description": "Autentifică-te cu contul tău www.pensiinonstop.ro.",
+        "description": "Autentifică-te cu contul tău PensiiNonStop (același utilizator și aceeași parolă ca pe site).",
         "data": {
           "username": "Utilizator",
           "password": "Parolă"
