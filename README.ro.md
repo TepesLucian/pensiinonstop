@@ -6,9 +6,14 @@
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
 
-Urmărește **pensia privată obligatorie (Pilonul II)**, administrată de Carpathia Pensii,
-direct în Home Assistant, folosind același cont ca pe
+Urmărește **pensia privată obligatorie (Pilonul II)**, administrată de Carpathia Pensii
+(**fostă Aegon Pensii**), direct în Home Assistant, folosind același cont ca pe
 [pensiinonstop.ro](https://www.pensiinonstop.ro/).
+
+> **Erai client Aegon?** Aegon Pensii a devenit **Carpathia Pensii** după preluarea de către
+> Vienna Insurance Group (VIG). Fondul (VITAL), contul tău și autentificarea pe
+> pensiinonstop.ro au rămas aceleași, așa că integrarea funcționează și pentru foștii clienți
+> Aegon.
 
 - 📈 **Grafic cu tot istoricul contului**, de la deschiderea contului, nu doar de când ai
   instalat integrarea
@@ -17,7 +22,7 @@ direct în Home Assistant, folosind același cont ca pe
 - 🧾 Contribuții: total brut, comisioane, câștig și randament %, plus ultima contribuție
 - 🔒 Doar citire. Integrarea nu modifică nimic în contul tău.
 
-> Integrare neoficială, fără legătură cu Carpathia Pensii sau VIG. Valorile afișate sunt
+> Integrare neoficială, fără legătură cu Carpathia Pensii, Aegon sau VIG. Valorile afișate sunt
 > preluate din portal doar cu titlu informativ; verifică întotdeauna site-ul oficial înainte
 > de a lua decizii financiare.
 

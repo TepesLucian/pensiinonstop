@@ -7,8 +7,12 @@
 [![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
 
 Track your Romanian **Pillar II private pension** (*Pensia privată obligatorie*, administered
-by Carpathia Pensii) in Home Assistant, using the same account you use on
-[pensiinonstop.ro](https://www.pensiinonstop.ro/).
+by Carpathia Pensii, **formerly Aegon Pensii**) in Home Assistant, using the same account
+you use on [pensiinonstop.ro](https://www.pensiinonstop.ro/).
+
+> **Were you with Aegon?** Aegon Pensii became **Carpathia Pensii** after it was acquired by
+> the Vienna Insurance Group (VIG). The fund (VITAL), your account and the pensiinonstop.ro
+> login stayed the same, so this integration works for former Aegon clients too.
 
 - 📈 **Full account history as a graph**, back to when the account was opened, not just since
   you installed the integration
@@ -16,7 +20,7 @@ by Carpathia Pensii) in Home Assistant, using the same account you use on
 - 🧾 Contributions: total gross, fees, gain and return %, plus the last contribution
 - 🔒 Read-only. It never changes anything on your account.
 
-> Unofficial integration, not affiliated with Carpathia Pensii or VIG. The values shown are
+> Unofficial integration, not affiliated with Carpathia Pensii, Aegon or VIG. The values shown are
 > read from the portal for information only; always check the official site before making
 > financial decisions.
 
