@@ -1,0 +1,182 @@
+# PensiiNonStop for Home Assistant
+
+Track your Romanian **Pillar II private pension** (*Pensia privată obligatorie*, administered
+by Carpathia Pensii) in Home Assistant, using the same account you use on
+[pensiinonstop.ro](https://www.pensiinonstop.ro/).
+
+- 📈 **Full account history as a graph**, back to when the account was opened, not just since
+  you installed the integration
+- 💰 Account value, units held, unit value (VUAN) with 1-day / 30-day / 1-year / YTD change
+- 🧾 Contributions: total gross, fees, gain and return %, plus the last contribution
+- 🔒 Read-only. It never changes anything on your account.
+
+> Unofficial integration, not affiliated with Carpathia Pensii or VIG.
+
+---
+
+## Installation
+
+### HACS (recommended)
+
+1. HACS → ⋮ → **Custom repositories** → add this repository's URL, type **Integration**.
+2. Search for **PensiiNonStop**, install, and **restart Home Assistant**.
+
+### Manual
+
+Copy `custom_components/pensiinonstop` into `<config>/custom_components/` and restart Home
+Assistant.
+
+Developed and tested on Home Assistant **2026.2**.
+
+## Configuration
+
+1. **Settings → Devices & services → Add integration → PensiiNonStop**
+2. Enter your pensiinonstop.ro **username** and **password**.
+
+If the password changes later, Home Assistant shows a **Re-authenticate** notification.
+Enter the new password there; nothing else needs to be set up again.
+
+## Entities
+
+Everything is grouped under one device, **Pensie Pilon II**:
+
+| Sensor | Example | Notes |
+|---|---|---|
+| Account value | `25000.00 RON` | Attributes: `fund`, `units`, `vuan`, `date` |
+| Unit value (VUAN) | `40.123456 RON` | Attributes: `date`, `change_1d_pct`, `change_30d_pct`, `change_1y_pct`, `change_ytd_pct` |
+| VUAN date | `2026-01-15` | The day the VUAN and account value refer to |
+| Units held | `623.076923` | Fund units (UF) in your account |
+| Total contributions | `RON` | Gross total. Attributes: `net`, `fees`, `count`, `first_date` |
+| Total fees | `RON` | Administration fees deducted from contributions |
+| Gain | `RON` | Account value − total gross contributions |
+| Return | `%` | Gain as a percentage of total gross contributions |
+| Last contribution | `RON` | Gross. Attributes: `date`, `net`, `fee`, `vuan`, `units` |
+| Last contribution date | date | |
+
+Data refreshes every **6 hours**. The fund's VUAN is published once per working day.
+
+## Graphs 📈
+
+On every refresh the integration writes the history into Home Assistant's **long-term
+statistics**, so a graph shows years of data immediately:
+
+| Statistic | What it is |
+|---|---|
+| `pensiinonstop:<id>_account_value` | Account value over time (the same data as the portal's *Evoluția contului* chart) |
+| `pensiinonstop:<id>_contributions` | Cumulative gross contributions |
+| `pensiinonstop:<id>_vuan` | Daily VUAN of your fund |
+
+`<id>` is specific to your installation. The full id is in the `statistic_id` attribute of
+the *Account value*, *Total contributions* and *Unit value* sensors.
+
+### Add the graph to a dashboard
+
+Edit dashboard → **Add card** → **Statistics graph** → choose the statistics. Or paste this
+YAML, replacing `<id>`:
+
+```yaml
+type: statistics-graph
+title: Pensie Pilon II
+chart_type: line
+period: month
+days_to_show: 5000
+stat_types: [mean]
+entities:
+  - entity: pensiinonstop:<id>_account_value
+    name: Valoarea contului
+  - entity: pensiinonstop:<id>_contributions
+    name: Contribuții
+```
+
+```yaml
+type: statistics-graph
+title: VUAN
+chart_type: line
+period: day
+days_to_show: 365
+stat_types: [mean]
+entities:
+  - pensiinonstop:<id>_vuan
+```
+
+Plotting the account value against contributions shows how much of your balance is
+investment gain.
+
+## Security & privacy 🔒
+
+- Your username and password are kept in Home Assistant's config entry storage
+  (`<config>/.storage/core.config_entries`), the same way every Home Assistant integration
+  stores credentials. Home Assistant has no encrypted secret store, so treat that folder and
+  your **backups** as sensitive: enable backup encryption and restrict access to the config
+  directory.
+- Credentials are sent **only** to `https://www.pensiinonstop.ro`, over HTTPS with
+  certificate verification. Redirects are never followed automatically.
+- The password field is masked, is never shown back in the form, and is **never written to
+  the logs**, not even at debug level. Tests check this.
+- The session cookie lives only in memory and is never saved to disk.
+- **Diagnostics** downloads redact the username and password, and round the account balance
+  so the file is safe to attach to a bug report.
+- The integration only reads data. It never submits forms or changes settings on your
+  account.
+
+## Troubleshooting 🛠️
+
+| Symptom | What to do |
+|---|---|
+| *Invalid username or password* | Check that you can log in at pensiinonstop.ro with the same credentials. |
+| *The portal requires an action in the browser* | Log in once at pensiinonstop.ro, accept or complete what it asks (new terms, password change…), then retry. |
+| Sensors unavailable | The portal may be down. The integration retries automatically and logs `Error fetching pensiinonstop data: …`, then `Fetching pensiinonstop data recovered` once it works again. |
+| `Could not read … from /DetailPilon2; the portal layout may have changed` | The website changed. Please open an issue and attach diagnostics. |
+| No VUAN graph / no change % attributes | A warning in the log explains why. These features only appear when the public VUAN series matches your fund's VUAN. |
+
+### Debug logs
+
+**Settings → Devices & services → PensiiNonStop → ⋮ → Enable debug logging**, wait for a
+refresh (or reload the integration), then **Disable debug logging** to download the log.
+Or set it permanently in `configuration.yaml`:
+
+```yaml
+logger:
+  logs:
+    custom_components.pensiinonstop: debug
+```
+
+Debug logs show each request (path, HTTP status, size, duration), the login outcome, the
+number of contributions fetched, and the statistics imported. They never contain your
+password or session cookie.
+
+### Diagnostics
+
+**Settings → Devices & services → PensiiNonStop → ⋮ → Download diagnostics.** The file
+shows the last error, refresh status, the size and date range of the data, and consistency
+checks. Credentials are redacted.
+
+## How it works
+
+| Request | Used for |
+|---|---|
+| `POST /Account/LoginAjax` (`UserName`, `Password`) | Login. The auth cookie `anspusr` arrives as alternating delete/set `Set-Cookie` headers, which aiohttp's cookie jar mishandles, so the client applies them itself in order, as a browser does. |
+| `GET /DetailPilon2` | Fund, units held, VUAN and date, account value |
+| `POST /DetailPilon2/GetVuanGraphDataSource` | Account value history |
+| `POST /DetailPilon2/GetAccountTransactionsPilon2?jtStartIndex=&jtPageSize=` | Contributions (paged) |
+| `POST /home/GetVuanGraphDataSource` (public) | Daily fund VUAN |
+
+When the session expires, the client logs in again transparently. Statistics are imported
+incrementally: the last 62 days are re-imported on each refresh so corrections on the portal
+are picked up.
+
+## Development
+
+```bash
+uv venv -p 3.13 .venv
+uv pip install --python .venv homeassistant pytest-homeassistant-custom-component
+.venv/bin/python -m pytest            # runs against a local fake portal, no network
+
+# Live check of the real client against your account.
+# Prompts for username and password (hidden input); nothing is stored.
+.venv/bin/python tools/verify.py
+```
+
+`tools/verify.py` prints every value the sensors would show and runs consistency checks:
+contribution units add up to units held, gross − fee = net, units × VUAN = account value.
+Raw responses are saved to `tools/out/` (git-ignored, contains personal data).

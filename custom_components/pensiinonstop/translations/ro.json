@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PensiiNonStop",
+        "description": "Autentifică-te cu contul tău www.pensiinonstop.ro.",
+        "data": {
+          "username": "Utilizator",
+          "password": "Parolă"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautentificare PensiiNonStop",
+        "description": "Parola pentru {username} nu mai este acceptată.",
+        "data": {
+          "password": "Parolă"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nu se poate conecta la pensiinonstop.ro",
+      "invalid_auth": "Utilizator sau parolă greșită",
+      "login_blocked": "Portalul cere o acțiune în browser (de ex. acceptarea unor termeni noi sau schimbarea parolei). Autentifică-te o dată pe pensiinonstop.ro, apoi încearcă din nou.",
+      "unknown": "Eroare neașteptată"
+    },
+    "abort": {
+      "already_configured": "Acest cont este deja configurat",
+      "reauth_successful": "Reautentificare reușită"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "vuan": {
+        "name": "Valoare unitate fond (VUAN)"
+      },
+      "vuan_date": {
+        "name": "Data VUAN"
+      },
+      "account_value": {
+        "name": "Valoarea contului"
+      },
+      "units": {
+        "name": "Unități de fond deținute"
+      },
+      "contributions": {
+        "name": "Total contribuții brute"
+      },
+      "fees": {
+        "name": "Total comisioane"
+      },
+      "gain": {
+        "name": "Câștig"
+      },
+      "return_pct": {
+        "name": "Randament"
+      },
+      "last_contribution": {
+        "name": "Ultima contribuție"
+      },
+      "last_contribution_date": {
+        "name": "Data ultimei contribuții"
+      }
+    }
+  }
+}

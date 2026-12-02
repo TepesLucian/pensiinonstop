@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PensiiNonStop",
+        "description": "Log in with your www.pensiinonstop.ro account.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate PensiiNonStop",
+        "description": "The password for {username} is no longer accepted.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to pensiinonstop.ro",
+      "invalid_auth": "Invalid username or password",
+      "login_blocked": "The portal requires an action in the browser (e.g. accepting new terms or changing the password). Log in once at pensiinonstop.ro, then try again.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "vuan": {
+        "name": "Unit value (VUAN)"
+      },
+      "vuan_date": {
+        "name": "VUAN date"
+      },
+      "account_value": {
+        "name": "Account value"
+      },
+      "units": {
+        "name": "Units held"
+      },
+      "contributions": {
+        "name": "Total contributions"
+      },
+      "fees": {
+        "name": "Total fees"
+      },
+      "gain": {
+        "name": "Gain"
+      },
+      "return_pct": {
+        "name": "Return"
+      },
+      "last_contribution": {
+        "name": "Last contribution"
+      },
+      "last_contribution_date": {
+        "name": "Last contribution date"
+      }
+    }
+  }
+}
