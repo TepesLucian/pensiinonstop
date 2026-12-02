@@ -1,0 +1,35 @@
+name: Daily checks
+
+# Early warning that the integration broke "down the line":
+#  - portal:  pensiinonstop.ro changed (public pages only, never logs in)
+#  - latest-ha: the newest Home Assistant release can still load the integration
+# GitHub emails the repository owner when a scheduled run fails.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portal-and-latest-ha:
+    name: Portal canary + newest Home Assistant
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install newest Home Assistant release
+        run: |
+          uv venv -p 3.14 .venv
+          uv pip install --python .venv homeassistant
+          .venv/bin/python -c "import homeassistant.const as c; print('Home Assistant', c.__version__)"
+      - name: Integration loads on newest Home Assistant
+        run: |
+          .venv/bin/python -c "
+          import custom_components.pensiinonstop as pkg
+          from custom_components.pensiinonstop import api, config_flow, coordinator, diagnostics, sensor
+          print('all modules import OK')"
+      - name: Portal canary (no login, public pages only)
+        run: .venv/bin/python tools/canary.py

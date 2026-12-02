@@ -311,3 +311,38 @@ async def test_retry_sooner_after_failure(hass: HomeAssistant, portal: fp.FakePo
     await coordinator.async_refresh()
     assert coordinator.last_update_success
     assert coordinator.update_interval == DEFAULT_SCAN_INTERVAL
+
+
+async def test_repairs_issue_when_portal_changes(
+    hass: HomeAssistant, portal: fp.FakePortal
+) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    from custom_components.pensiinonstop.const import PORTAL_CHANGED_THRESHOLD
+
+    entry = _entry()
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    coordinator = entry.runtime_data
+    registry = ir.async_get(hass)
+
+    portal.layout_changed = True
+    for attempt in range(1, PORTAL_CHANGED_THRESHOLD + 1):
+        await coordinator.async_refresh()
+        issue = registry.async_get_issue(DOMAIN, coordinator.portal_issue_id)
+        # A single (possibly transient) failure must not raise an alarm.
+        assert (issue is not None) == (attempt >= PORTAL_CHANGED_THRESHOLD)
+    assert issue.severity is ir.IssueSeverity.ERROR
+    assert "valCont" in issue.translation_placeholders["error"]
+
+    # A network outage in between neither raises nor clears the issue.
+    portal.down = True
+    await coordinator.async_refresh()
+    assert registry.async_get_issue(DOMAIN, coordinator.portal_issue_id) is not None
+
+    portal.down = False
+    portal.layout_changed = False
+    await coordinator.async_refresh()
+    assert coordinator.last_update_success
+    assert registry.async_get_issue(DOMAIN, coordinator.portal_issue_id) is None

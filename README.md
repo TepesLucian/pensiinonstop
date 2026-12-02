@@ -51,7 +51,7 @@ Click the button above, then **Download** and **restart Home Assistant**.
 Copy `custom_components/pensiinonstop` into `<config>/custom_components/` and restart Home
 Assistant.
 
-Developed and tested on Home Assistant **2026.2**.
+Tested on Home Assistant **2026.2** and **2026.10**; also loads on **2026.12**. Newer releases are checked automatically every day (see [Automatic checks](#automatic-checks)).
 
 ## Configuration
 
@@ -157,6 +157,7 @@ investment gain.
 | *Invalid username or password* | Check that you can log in at pensiinonstop.ro with the same credentials. |
 | *The portal requires an action in the browser* | Log in once at pensiinonstop.ro, accept or complete what it asks (new terms, password change…), then retry. |
 | Sensors unavailable | The portal may be down. The integration retries every hour and logs `Error fetching pensiinonstop data: …`, then `Fetching pensiinonstop data recovered` once it works again. |
+| **Repairs** notice *"PensiiNonStop can no longer read the portal"* | Shown after 3 failed attempts in a row to read the portal, which usually means the website changed. Check for an update of the integration, or [open an issue](https://github.com/TepesLucian/pensiinonstop/issues) and attach diagnostics. The notice clears itself once the portal can be read again. |
 | `Could not read … from /DetailPilon2; the portal layout may have changed` | The website changed. Please [open an issue](https://github.com/TepesLucian/pensiinonstop/issues) and attach diagnostics. |
 | No VUAN graph / no change % attributes | A warning in the log explains why. These features only appear when the public VUAN series matches your fund's VUAN. |
 
@@ -207,6 +208,18 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 # Prompts for username and password (hidden input); nothing is stored.
 .venv/bin/python tools/verify.py
 ```
+
+### Automatic checks
+
+| Workflow | When | What it catches |
+|---|---|---|
+| **Validate** | every push, PR, and weekly | HACS and hassfest validation, lint, and the test suite on the newest Home Assistant the test framework supports |
+| **Daily checks** | every day | `tools/canary.py` checks that pensiinonstop.ro hasn't changed (login form and call, private endpoints still exist, public VUAN data parses and is recent); also checks that the **newest** Home Assistant release still loads the integration |
+
+The canary uses only public pages and **never logs in**, so it needs no credentials. GitHub
+emails you when a scheduled run fails. In public repositories GitHub pauses scheduled
+workflows after 60 days without commits; re-enable them from the *Actions* tab if that
+happens.
 
 `tools/verify.py` prints every value the sensors would show and runs consistency checks:
 contribution units add up to units held, gross − fee = net, units × VUAN = account value.

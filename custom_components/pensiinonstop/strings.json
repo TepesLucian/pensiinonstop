@@ -61,5 +61,11 @@
         "name": "Last contribution date"
       }
     }
+  },
+  "issues": {
+    "portal_changed": {
+      "title": "PensiiNonStop can no longer read the portal",
+      "description": "The integration has failed several times in a row to understand the data returned by pensiinonstop.ro, which usually means the website changed.\n\nLast error: `{error}`\n\nThe sensors are unavailable until then. Please check whether a newer version of the integration is available, or report the problem at {url} and attach the diagnostics file. This notice disappears automatically once the portal can be read again.\n\nUntil then, check your account directly on the official site."
+    }
   }
 }

@@ -36,9 +36,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - name: Install
+        # pytest-homeassistant-custom-component pins the newest Home Assistant it
+        # supports; Python 3.14 is required for current releases.
         run: |
-          uv venv -p 3.13 .venv
+          uv venv -p 3.14 .venv
           uv pip install --python .venv homeassistant pytest-homeassistant-custom-component
+          .venv/bin/python -c "import homeassistant.const as c; print('Home Assistant', c.__version__)"
       - name: Lint
         run: uvx ruff check --select E,F,W,I,B,UP,RUF --line-length 100 custom_components tests tools
       - name: Test

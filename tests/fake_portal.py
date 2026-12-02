@@ -76,6 +76,7 @@ class FakePortal:
     def __init__(self) -> None:
         self.logins = 0
         self.down = False
+        self.layout_changed = False
         self.page_sizes: list[int] = []
         self.app = web.Application()
         self.app.router.add_get("/", self.home)
@@ -122,7 +123,10 @@ class FakePortal:
             raise web.HTTPServiceUnavailable
         if not self._authed(request):
             self._bounce(request)
-        return web.Response(text=DETAIL_PAGE, content_type="text/html")
+        page = DETAIL_PAGE
+        if self.layout_changed:
+            page = page.replace('id="valCont"', 'id="totalValue"')
+        return web.Response(text=page, content_type="text/html")
 
     async def graph(self, request: web.Request) -> web.Response:
         if not self._authed(request):

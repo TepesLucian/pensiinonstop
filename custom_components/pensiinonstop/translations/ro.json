@@ -61,5 +61,11 @@
         "name": "Data ultimei contribuții"
       }
     }
+  },
+  "issues": {
+    "portal_changed": {
+      "title": "PensiiNonStop nu mai poate citi portalul",
+      "description": "Integrarea nu a reușit de mai multe ori la rând să interpreteze datele primite de la pensiinonstop.ro, ceea ce de obicei înseamnă că site-ul s-a schimbat.\n\nUltima eroare: `{error}`\n\nPână atunci senzorii sunt indisponibili. Verifică dacă există o versiune nouă a integrării sau raportează problema la {url} și atașează fișierul de diagnosticare. Notificarea dispare automat când portalul poate fi citit din nou.\n\nPână atunci, verifică-ți contul direct pe site-ul oficial."
+    }
   }
 }

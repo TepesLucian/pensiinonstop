@@ -55,6 +55,10 @@ class SessionExpired(PensiiNonStopError):
     """The auth cookie is no longer valid."""
 
 
+class PortalChanged(PensiiNonStopError):
+    """The portal answered, but not in the shape this integration understands."""
+
+
 @dataclass(slots=True, frozen=True)
 class AccountSummary:
     """Header of the Pillar II details page."""
@@ -162,7 +166,7 @@ def parse_summary(page: str) -> AccountSummary:
             for name, val in (("userVuanSum", units), ("valUnit", unit_value), ("valCont", value))
             if val is None
         ]
-        raise PensiiNonStopError(
+        raise PortalChanged(
             f"Could not read {', '.join(missing)} from /DetailPilon2; "
             "the portal layout may have changed"
         )
@@ -311,7 +315,10 @@ class PensiiNonStopClient:
                 self._logged_in = False
                 if attempt == 0:
                     continue
-                raise SessionExpired(f"{path} keeps redirecting to {location}")
+                raise PortalChanged(
+                    f"{path} redirects to {location} right after a successful login; "
+                    "the portal's login/session mechanism may have changed"
+                )
             return text
         raise SessionExpired(path)  # pragma: no cover
 
@@ -320,7 +327,7 @@ class PensiiNonStopClient:
         try:
             return json.loads(text)
         except ValueError as err:
-            raise PensiiNonStopError(
+            raise PortalChanged(
                 f"{path}: response is not JSON (starts with {text[:40]!r})"
             ) from err
 
@@ -340,7 +347,7 @@ class PensiiNonStopClient:
         )
         body = self._json("/Account/LoginAjax", text)
         if not isinstance(body, dict):
-            raise PensiiNonStopError("Unexpected login response")
+            raise PortalChanged("Unexpected login response (not a JSON object)")
         result = str(body.get("Result", "")).upper()
         msg = str(body.get("Msg") or "")
         if result == "OK":
@@ -396,7 +403,7 @@ class PensiiNonStopClient:
                     if isinstance(body, dict)
                     else type(body).__name__
                 )
-                raise PensiiNonStopError(f"{path}: unexpected response {summary}")
+                raise PortalChanged(f"{path}: unexpected response {summary}")
             records = [r for r in body.get("Records") or [] if isinstance(r, dict)]
             total = int(body.get("TotalRecordCount") or 0)
             new = 0

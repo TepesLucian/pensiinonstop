@@ -20,6 +20,7 @@ from homeassistant.components.recorder.statistics import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -30,9 +31,17 @@ from .api import (
     LoginBlocked,
     PensiiNonStopClient,
     PensiiNonStopError,
+    PortalChanged,
     Series,
 )
-from .const import CURRENCY, DEFAULT_SCAN_INTERVAL, DOMAIN, RETRY_INTERVAL
+from .const import (
+    CURRENCY,
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+    ISSUES_URL,
+    PORTAL_CHANGED_THRESHOLD,
+    RETRY_INTERVAL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -149,6 +158,11 @@ class PensiiNonStopCoordinator(DataUpdateCoordinator[PensionData]):
         )
         self.client = client
         self._warned_fund_mismatch = False
+        self._portal_changed_count = 0
+
+    @property
+    def portal_issue_id(self) -> str:
+        return f"portal_changed_{self.config_entry.entry_id}"
 
     def statistic_id(self, key: str) -> str:
         """External statistic id, e.g. ``pensiinonstop:01jabc..._account_value``."""
@@ -167,7 +181,33 @@ class PensiiNonStopCoordinator(DataUpdateCoordinator[PensionData]):
             self.update_interval = RETRY_INTERVAL
             raise
         self.update_interval = DEFAULT_SCAN_INTERVAL
+        if self._portal_changed_count:
+            _LOGGER.info("PensiiNonStop portal is readable again")
+        self._portal_changed_count = 0
+        ir.async_delete_issue(self.hass, DOMAIN, self.portal_issue_id)
         return data
+
+    def _portal_changed(self, err: PortalChanged) -> None:
+        """Count consecutive layout/format failures; raise a Repairs issue."""
+        self._portal_changed_count += 1
+        _LOGGER.error(
+            "PensiiNonStop could not understand the portal's response (%d/%d): %s",
+            self._portal_changed_count,
+            PORTAL_CHANGED_THRESHOLD,
+            err,
+        )
+        if self._portal_changed_count >= PORTAL_CHANGED_THRESHOLD:
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                self.portal_issue_id,
+                is_fixable=False,
+                is_persistent=False,
+                severity=ir.IssueSeverity.ERROR,
+                learn_more_url=ISSUES_URL,
+                translation_key="portal_changed",
+                translation_placeholders={"error": str(err), "url": ISSUES_URL},
+            )
 
     async def _async_fetch(self) -> PensionData:
         try:
@@ -177,6 +217,9 @@ class PensiiNonStopCoordinator(DataUpdateCoordinator[PensionData]):
         except (InvalidAuth, LoginBlocked) as err:
             _LOGGER.warning("PensiiNonStop login rejected, re-authentication needed: %s", err)
             raise ConfigEntryAuthFailed(str(err)) from err
+        except PortalChanged as err:
+            self._portal_changed(err)
+            raise UpdateFailed(str(err)) from err
         except PensiiNonStopError as err:
             raise UpdateFailed(str(err)) from err
 

@@ -53,7 +53,7 @@ Apasă butonul de mai sus, apoi **Download** și **repornește Home Assistant**.
 Copiază folderul `custom_components/pensiinonstop` în `<config>/custom_components/` și
 repornește Home Assistant.
 
-Dezvoltată și testată pe Home Assistant **2026.2**.
+Testată pe Home Assistant **2026.2** și **2026.10**; se încarcă și pe **2026.12**. Versiunile noi sunt verificate automat în fiecare zi (vezi [Verificări automate](#verificări-automate)).
 
 ## Configurare
 
@@ -159,6 +159,7 @@ investiții.
 | *Utilizator sau parolă greșită* | Verifică dacă te poți autentifica pe pensiinonstop.ro cu aceleași date. |
 | *Portalul cere o acțiune în browser* | Autentifică-te o dată pe pensiinonstop.ro, acceptă sau finalizează ce ți se cere (termeni noi, schimbarea parolei…), apoi încearcă din nou. |
 | Senzori indisponibili | Portalul poate fi indisponibil. Integrarea reîncearcă din oră în oră și scrie în log `Error fetching pensiinonstop data: …`, apoi `Fetching pensiinonstop data recovered` când funcționează din nou. |
+| Notificare în **Reparații** (*Repairs*): *„PensiiNonStop nu mai poate citi portalul"* | Apare după 3 încercări eșuate la rând de a citi portalul, de obicei pentru că site-ul s-a schimbat. Verifică dacă există o actualizare a integrării sau [deschide un issue](https://github.com/TepesLucian/pensiinonstop/issues) și atașează fișierul de diagnosticare. Notificarea dispare singură când portalul poate fi citit din nou. |
 | `Could not read … from /DetailPilon2; the portal layout may have changed` | Site-ul s-a schimbat. [Deschide un issue](https://github.com/TepesLucian/pensiinonstop/issues) și atașează fișierul de diagnosticare. |
 | Lipsește graficul VUAN / atributele de variație % | Un avertisment în log explică motivul. Aceste funcții apar doar când seria publică VUAN corespunde VUAN-ului fondului tău. |
 
@@ -210,6 +211,18 @@ uv pip install --python .venv homeassistant pytest-homeassistant-custom-componen
 # Cere utilizatorul și parola (parola nu se afișează); nu se salvează nimic.
 .venv/bin/python tools/verify.py
 ```
+
+### Verificări automate
+
+| Workflow | Când | Ce detectează |
+|---|---|---|
+| **Validate** | la fiecare push, PR și săptămânal | Validare HACS și hassfest, lint și testele pe cea mai nouă versiune Home Assistant suportată de framework-ul de teste |
+| **Daily checks** | zilnic | `tools/canary.py` verifică dacă pensiinonstop.ro s-a schimbat (formularul și apelul de autentificare, existența endpoint-urilor private, datele publice VUAN se citesc corect și sunt recente); verifică și că **cea mai nouă** versiune Home Assistant încarcă integrarea |
+
+Verificarea portalului folosește doar pagini publice și **nu se autentifică niciodată**, deci
+nu are nevoie de date de autentificare. GitHub îți trimite un e-mail când o rulare programată
+eșuează. În repository-urile publice, GitHub oprește workflow-urile programate după 60 de
+zile fără commit-uri; le poți reactiva din tab-ul *Actions*.
 
 `tools/verify.py` afișează toate valorile pe care le-ar arăta senzorii și face verificări de
 consistență: unitățile din contribuții însumează unitățile deținute, brut − comision = net,
