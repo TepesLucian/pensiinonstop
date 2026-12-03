@@ -1,16 +1,23 @@
-<img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon.png" alt="" width="96" align="right">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon@2x.png" alt="Pictograma PensiiNonStop" width="160">
+</p>
 
-# PensiiNonStop pentru Home Assistant
+<h1 align="center">PensiiNonStop pentru Home Assistant</h1>
 
-[English](README.md) | **Română**
+<p align="center">
+  <a href="README.md">English</a> | <b>Română</b>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
+<p align="center">
+  Urmărește <b>pensia privată obligatorie (Pilonul II)</b>, administrată de Carpathia Pensii (<b>fostă Aegon Pensii</b>), direct în Home Assistant, folosind același cont ca pe <a href="https://www.pensiinonstop.ro/">pensiinonstop.ro</a>.
+</p>
 
-Urmărește **pensia privată obligatorie (Pilonul II)**, administrată de Carpathia Pensii
-(**fostă Aegon Pensii**), direct în Home Assistant, folosind același cont ca pe
-[pensiinonstop.ro](https://www.pensiinonstop.ro/).
+<p align="center">
+  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml"><img src="https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/TepesLucian/pensiinonstop/releases"><img src="https://img.shields.io/github/v/release/TepesLucian/pensiinonstop" alt="Versiune"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TepesLucian/pensiinonstop" alt="Licență: MIT"></a>
+</p>
 
 > **Erai client Aegon?** Aegon Pensii a devenit **Carpathia Pensii** după preluarea de către
 > Vienna Insurance Group (VIG). Fondul (VITAL), contul tău și autentificarea pe

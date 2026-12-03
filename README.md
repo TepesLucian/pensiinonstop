@@ -1,16 +1,23 @@
-<img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon.png" alt="" width="96" align="right">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TepesLucian/pensiinonstop/main/custom_components/pensiinonstop/brand/icon@2x.png" alt="PensiiNonStop icon" width="160">
+</p>
 
-# PensiiNonStop for Home Assistant
+<h1 align="center">PensiiNonStop for Home Assistant</h1>
 
-**English** | [Română](README.ro.md)
+<p align="center">
+  <b>English</b> | <a href="README.ro.md">Română</a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
-[![Validate](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg)](https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml)
+<p align="center">
+  Track your Romanian <b>Pillar II private pension</b> (<i>Pensia privată obligatorie</i>, administered by Carpathia Pensii, <b>formerly Aegon Pensii</b>) in Home Assistant, using the same account you use on <a href="https://www.pensiinonstop.ro/">pensiinonstop.ro</a>.
+</p>
 
-Track your Romanian **Pillar II private pension** (*Pensia privată obligatorie*, administered
-by Carpathia Pensii, **formerly Aegon Pensii**) in Home Assistant, using the same account
-you use on [pensiinonstop.ro](https://www.pensiinonstop.ro/).
+<p align="center">
+  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml"><img src="https://github.com/TepesLucian/pensiinonstop/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/TepesLucian/pensiinonstop/releases"><img src="https://img.shields.io/github/v/release/TepesLucian/pensiinonstop" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TepesLucian/pensiinonstop" alt="License: MIT"></a>
+</p>
 
 > **Were you with Aegon?** Aegon Pensii became **Carpathia Pensii** after it was acquired by
 > the Vienna Insurance Group (VIG). The fund (VITAL), your account and the pensiinonstop.ro
