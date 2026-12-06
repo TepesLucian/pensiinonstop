@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PensiiNonStop",
+        "description": "Jelentkezz be a PensiiNonStop fiókoddal (ugyanazzal a felhasználónévvel és jelszóval, mint a weboldalon).",
+        "data": {
+          "username": "Felhasználónév",
+          "password": "Jelszó"
+        }
+      },
+      "reauth_confirm": {
+        "title": "PensiiNonStop újrahitelesítése",
+        "description": "A(z) {username} fiók jelszavát már nem fogadja el a portál.",
+        "data": {
+          "password": "Jelszó"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nem sikerült csatlakozni a pensiinonstop.ro oldalhoz",
+      "invalid_auth": "Hibás felhasználónév vagy jelszó",
+      "login_blocked": "A portál egy műveletet kér a böngészőben (pl. új feltételek elfogadását vagy jelszócserét). Jelentkezz be egyszer a pensiinonstop.ro oldalon, majd próbáld újra.",
+      "unknown": "Váratlan hiba"
+    },
+    "abort": {
+      "already_configured": "Ez a fiók már be van állítva",
+      "reauth_successful": "Az újrahitelesítés sikeres volt"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "vuan": {
+        "name": "Befektetési egység értéke (VUAN)"
+      },
+      "vuan_date": {
+        "name": "VUAN dátuma"
+      },
+      "account_value": {
+        "name": "Számla értéke"
+      },
+      "units": {
+        "name": "Birtokolt befektetési egységek"
+      },
+      "contributions": {
+        "name": "Összes bruttó befizetés"
+      },
+      "fees": {
+        "name": "Összes díj"
+      },
+      "gain": {
+        "name": "Nyereség"
+      },
+      "return_pct": {
+        "name": "Hozam"
+      },
+      "last_contribution": {
+        "name": "Utolsó befizetés"
+      },
+      "last_contribution_date": {
+        "name": "Utolsó befizetés dátuma"
+      }
+    }
+  },
+  "issues": {
+    "portal_changed": {
+      "title": "A PensiiNonStop már nem tudja olvasni a portált",
+      "description": "Az integrációnak többször egymás után nem sikerült értelmeznie a pensiinonstop.ro által küldött adatokat, ami általában azt jelenti, hogy a weboldal megváltozott.\n\nUtolsó hiba: `{error}`\n\nAddig az érzékelők nem érhetők el. Nézd meg, van-e újabb verziója az integrációnak, vagy jelentsd a hibát itt: {url}, és csatold a diagnosztikai fájlt. Ez az értesítés automatikusan eltűnik, amint a portál újra olvasható.\n\nAddig is a hivatalos oldalon ellenőrizd a számládat."
+    }
+  }
+}

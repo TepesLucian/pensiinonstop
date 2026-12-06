@@ -5,7 +5,7 @@
 <h1 align="center">PensiiNonStop for Home Assistant</h1>
 
 <p align="center">
-  <b>English</b> | <a href="README.ro.md">Română</a>
+  <b>English</b> | <a href="README.ro.md">Română</a> | <a href="README.hu.md">Magyar</a>
 </p>
 
 <p align="center">
